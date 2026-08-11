@@ -5,3 +5,15 @@ const campoDescricao = document.getElementById("descricao-tarefa");
 const campoIdTarefa = document.getElementById("id-tarefa");
 const botaoCancelar = document.getElementById("botao-cancelar");
 const botaoEnviar = document.getElementById("botao-enviar");
+
+async function buscartarefa(){
+    const response = await fetch("/tarefas")
+    if(response.ok){
+        const dados = await response.json()
+        console.log(dados)
+    }
+}
+
+buscartarefa()
+
+
