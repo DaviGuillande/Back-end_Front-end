@@ -12,6 +12,15 @@ router.get('/tarefas', async (req, res) => {
         tarefas: tarefas
     })
 })
+router.get('/tarefas/:id', async (req, res) => {
+    const bancoDeDados = await conectarBancoDeDados();
+    const {id} = req.params
+    const tarefas = await bancoDeDados.all("SELECT * FROM tarefas where id =?",[id])
+
+    return res.status(200).json({
+        tarefas: tarefas
+    })
+})
 
 router.post('/tarefas', async (req, res) => {
     const { titulo, descricao } = req.body;
@@ -29,8 +38,8 @@ router.post('/tarefas', async (req, res) => {
     }
 
     await bancoDeDados.run(
-        "INSERT INTO tarefas(titulo, descricao, feito) VALUES(?, ?, ?)", 
-        [novaTarefa.titulo, novaTarefa.descricao, novaTarefa.feito]
+        "INSERT INTO tarefas(titulo, descricao, feito) VALUES(?, ?,?)", 
+        [novaTarefa.titulo, novaTarefa.descricao,novaTarefa.feito]
     )
 
     return res.status(201).json({

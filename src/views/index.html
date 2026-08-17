@@ -25,7 +25,7 @@
           </div>
 
           <div class="acoes">
-            <button type="submit" id="botao-enviar">Adicionar tarefa</button>
+            <button type="submit" id="botao-enviar" onclick="Criartarefa()">Adicionar tarefa</button>
             <button type="button" id="botao-cancelar" class="botao-secundario escondido">Cancelar</button>
           </div>
         </form>
@@ -36,10 +36,11 @@
       <section class="lista-tarefas-container">
         <div class="cabecalho-lista">
           <h2>Tarefas</h2>
-          <span id="contador-tarefas">0 itens</span>
         </div>
 
-        <ul id="lista-tarefas" class="lista-tarefas"></ul>
+        <ul id="lista-tarefas" class="lista-tarefas">
+        </ul>
+        
       </section>
     </main>
 
